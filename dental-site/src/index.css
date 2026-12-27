@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Architectural clinical palette: crisp white canvas, serene mint grounds, deep graphite ink, botanical teal */
+  --color-mint-bg: #edf6f3;
+  --color-mint-subtle: #f5faf8;
+  --color-mint-line: #c7dcd6;
+  --color-mint-track: #b4cdc6;
+  --color-hero-start: #f1f9f7;
+  --color-hero-mid: #dff1ed;
+  --color-hero-end: #a7d5cb;
+
+  /* High-contrast graphite ink scale (WCAG AA+ on white and mint grounds) */
+  --color-graphite: #111a1d;
+  --color-graphite-soft: #36454b;
+  --color-graphite-muted: #4f6066;
+  --color-line-light: #dae6e2;
+
+  /* Deep botanical teal accent */
+  --color-teal-accent: #086b65;
+  --color-teal-hover: #065550;
+  --color-teal-deep: #05403b;
+  --color-teal-soft: #d5ede8;
+  --color-teal-ink-on-dark: #d1e8e3;
+  --color-teal-highlight-on-dark: #9ad7c9;
+
+  /* Soft yellow reserved strictly for promo ("акция") badges */
+  --color-promo-bg: #fef3c7;
+  --color-promo-border: #ebd16e;
+  --color-promo-ink: #5a3c03;
+
+  /* Single restrained architectural shadow level */
+  --shadow-card: 0 1px 2px rgba(17, 26, 29, 0.04), 0 18px 42px -18px rgba(17, 26, 29, 0.11);
+  --shadow-cta: 0 10px 24px -10px rgba(8, 107, 101, 0.48);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-graphite);
+    background-color: #ffffff;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+    color: var(--color-graphite);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural editorial section kicker */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--color-teal-accent);
+}
+
+.section-kicker::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--color-teal-accent);
+  opacity: 0.72;
+  flex-shrink: 0;
+  transform-origin: left center;
+}
+
+@keyframes section-line-draw {
+  from {
+    transform: scaleX(0.12);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+}
+
+.reveal-block.is-visible .section-kicker::before {
+  animation: section-line-draw 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Full-bleed fluid edge-to-edge layout container (zero dead side margins) */
+.site-shell {
+  width: 100%;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-shell {
+    padding-inline: 2.75rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .site-shell {
+    padding-inline: 3.75rem;
+  }
+}
+
+/* Continuous seamless canvas that eliminates presentation-slide stripe breaks */
+.unified-site-canvas {
+  background-color: #fafdfd;
+  background-image:
+    radial-gradient(70% 520px at 82% 0%, rgba(214, 238, 232, 0.55) 0%, rgba(250, 253, 253, 0) 100%),
+    linear-gradient(180deg, #f5faf8 0%, #ffffff 24%, #ffffff 74%, #f6fbf9 100%);
+}
+
+/* Sweeping editorial hover underline for navigation links */
+.nav-link-line {
+  position: relative;
+}
+
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background-color: var(--color-teal-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-line:hover::after,
+.nav-link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Soft first-load choreography for the hero */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: hero-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 70ms;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 140ms;
+}
+
+.hero-enter-delay-3 {
+  animation-delay: 220ms;
+}
+
+.hero-enter-delay-4 {
+  animation-delay: 290ms;
+}
+
+@keyframes hero-photo-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-photo-enter {
+  opacity: 0;
+  animation: hero-photo-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both;
+}
+
+/* Reusable repeatable scroll-reveal block */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 360ms ease-out,
+    transform 360ms ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Quiet, clear button feedback */
+.btn-enamel-primary,
+.btn-enamel-light {
+  position: relative;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btn-enamel-primary:hover,
+.btn-enamel-light:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.btn-enamel-primary:active,
+.btn-enamel-light:active {
+  transform: translate3d(0, 0.5px, 0) scale(0.99);
+}
+
+/* Bespoke dual-ink editorial wordmark styling for «Белая линия» */
+.clinic-wordmark-text {
+  font-family: var(--font-display);
+  font-feature-settings: "liga" 1, "kern" 1, "lnum" 1;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.clinic-wordmark-first {
+  color: var(--color-graphite);
+  background-image: linear-gradient(125deg, #0e1619 0%, #162429 54%, #063d39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.clinic-wordmark-second {
+  color: var(--color-teal-accent);
+  background-image: linear-gradient(120deg, #043b37 0%, #086b65 56%, #0c7e76 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes clinic-sheen-sweep {
+  0% {
+    transform: translateX(-68px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(188px);
+    opacity: 0;
+  }
+}
+
+.clinic-wordmark-sheen {
+  transform-box: view-box;
+  transform: translateX(-68px);
+  opacity: 0;
+}
+
+.group:hover .clinic-wordmark-sheen,
+.group:focus-visible .clinic-wordmark-sheen {
+  animation: clinic-sheen-sweep 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.clinic-wordmark-echo {
+  opacity: 0.72;
+  transform-box: view-box;
+  transform: translateX(0);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+.group:hover .clinic-wordmark-echo,
+.group:focus-visible .clinic-wordmark-echo {
+  opacity: 1;
+  transform: translateX(2.5px);
+}
+
+/* Architectural hairline range slider for the installment calculator */
+.clinic-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 12px;
+  background: linear-gradient(
+    to right,
+    var(--color-teal-accent) 0%,
+    var(--color-teal-accent) var(--range-progress, 21%),
+    var(--color-mint-track) var(--range-progress, 21%),
+    var(--color-mint-track) 100%
+  );
+  cursor: pointer;
+}
+
+.clinic-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--color-teal-deep);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(5, 64, 59, 0.32);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.clinic-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--color-teal-accent);
+}
+
+.clinic-range:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+.clinic-range:focus-visible {
+  outline: none;
+}
+
+.clinic-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(8, 107, 101, 0.22), 0 2px 10px rgba(5, 64, 59, 0.32);
+}
+
+.clinic-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--color-teal-deep);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(5, 64, 59, 0.32);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.clinic-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(8, 107, 101, 0.22), 0 2px 10px rgba(5, 64, 59, 0.32);
+}
+
+.clinic-range::-moz-range-track {
+  height: 4px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-photo-enter,
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
