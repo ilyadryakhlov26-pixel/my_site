@@ -1,0 +1,6 @@
+{
+  "name": "Зерно — Кофейня-обжарщик в Казани",
+  "description": "Свежеобжаренный спешелти кофе в Казани. Обжариваем зерно каждые 7 дней, доставляем по городу за 2 часа и СДЭКом по России.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
